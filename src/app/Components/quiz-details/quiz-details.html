@@ -1,0 +1,8 @@
+<div class="container">
+    <h1>{{quizDetails()?.title}}</h1>
+    <br>
+    <h3 class="form-lable">- {{quizDetails()?.description}}</h3>
+    <h3 class="form-lable">- {{quizDetails()?.createdAt | date}}</h3>
+    <h3 class="form-lable">- {{quizDetails()?.durationInMinutes}}</h3>
+    <h3 class="form-lable">- {{quizDetails()?.questions?.length}}</h3>
+</div>
