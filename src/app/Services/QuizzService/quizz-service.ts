@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import { IQuiz } from '../../Models/Quiz/quiz';
+import { IQuizForStudent } from '../../Models/interfaces';
 
 @Injectable({
   providedIn: 'root',
@@ -13,7 +14,7 @@ export class QuizzService {
   getAllQuizzes():Observable<IQuiz[]> {
     return this.httpClient.get<IQuiz[]>('https://localhost:7266/api/Quizess');
   }
-  getQuizById(quizId: number):Observable<IQuiz> {
+  getQuizById(quizId: number|null):Observable<IQuiz> {
     return this.httpClient.get<IQuiz>(`https://localhost:7266/api/Quizess/${quizId}`);
   }
   updateQuiz(quizId: number, quiz: IQuiz):Observable<IQuiz> {
@@ -24,5 +25,11 @@ export class QuizzService {
   }
   createQuiz(quiz: IQuiz):Observable<IQuiz> {
     return this.httpClient.post<IQuiz>('https://localhost:7266/api/Quizess', quiz);
+  }
+  takeQuiz(quizId:number):Observable<{attemptId:number, quiz:IQuizForStudent}> {
+    return this.httpClient.get<{attemptId:number, quiz:IQuizForStudent}>(`https://localhost:7266/api/Quizess/TakeQuiz/${quizId}`);
+  }
+  submitQuiz(dto:{quizId:number, attemptId:number|null, answers:Record<number, number>}):Observable<any> {
+    return this.httpClient.post<any>('https://localhost:7266/api/Quizess/SubmitQuiz', dto);
   }
 }

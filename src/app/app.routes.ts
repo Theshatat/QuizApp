@@ -8,6 +8,8 @@ import { NotFound } from './Components/not-found/not-found';
 import { Quiz } from './Components/quiz/quiz';
 import { QuizDetails } from './Components/quiz-details/quiz-details';
 import { authGuardGuard } from './Guards/auth-guard-guard';
+import { TakeQuiz } from './Components/take-quiz/take-quiz';
+import { Result } from './Components/result/result';
 
 export const routes: Routes = [
     {path:'', redirectTo: 'home',pathMatch:'full'},
@@ -18,5 +20,7 @@ export const routes: Routes = [
     {path:'sign-up', component: SignUp},
     {path:'quizzes', component: Quiz, canActivate: [authGuardGuard]},
     {path:'quizzes/:id', component: QuizDetails , canActivate: [authGuardGuard]},
+    {path:'takequiz/:id', component: TakeQuiz, canActivate: [authGuardGuard]},
+    {path:'quizzes/:id/result/:attemptId', component: Result, canActivate: [authGuardGuard]},
     {path:'**', component: NotFound}
 ];
